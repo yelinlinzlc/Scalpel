@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Themed-icon silhouette (Android 13+): silhouette only, slot cut out via evenOdd. -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="-45">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M47.2,51.6 C43.2,51.7 36.2,52.3 27.8,53.2 C34.6,59.4 42.6,62.4 47.8,60.6 L47.8,51.6 Z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M42.5,51.9 h11 v4.1 h-11 z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M49.5,50.6 L52,50.1 L52,57.9 L49.5,57.4 Z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M51,50.1 H76.2 A3.9,3.9 0 0 1 80.1,54 A3.9,3.9 0 0 1 76.2,57.9 H51 Z M61.15,53.35 H72.85 A0.65,0.65 0 0 1 73.5,54 A0.65,0.65 0 0 1 72.85,54.65 H61.15 A0.65,0.65 0 0 1 60.5,54 A0.65,0.65 0 0 1 61.15,53.35 Z" />
+    </group>
+</vector>

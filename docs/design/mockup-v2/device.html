@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=412, initial-scale=1">
+<title>手术刀 · SCALPEL — 设备</title>
+<style>
+:root{
+  --bg:#05080C; --bg2:#070C12; --card:#0B1219; --line:#17242F; --inner:#0E1720;
+  --cyan:#2EE6D6; --lime:#A3E635; --amber:#FFB224; --red:#FF4D5E; --blue:#5B9DFF; --violet:#B58CFF;
+  --tx:#E8F2F6; --tx2:#8CA3B4; --tx3:#566C7E;
+  --cn:"Microsoft YaHei",system-ui,sans-serif;
+  --mono:Consolas,"Cascadia Mono","Microsoft YaHei",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:412px;height:915px;background:#030609;overflow:hidden}
+body{font-family:var(--cn);color:var(--tx);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.screen{position:relative;width:412px;height:915px;overflow:hidden;background:linear-gradient(180deg,#05080C 0%,#060A0F 48%,#070C12 100%)}
+.screen::before{content:"";position:absolute;left:-70px;top:-95px;width:370px;height:320px;background:radial-gradient(closest-side,rgba(46,230,214,.10),rgba(46,230,214,.035) 55%,rgba(46,230,214,0) 100%);pointer-events:none;z-index:0}
+.statusbar{position:absolute;top:0;left:0;right:0;height:28px;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 17px;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.3px;color:#DCE9EF}
+.sb-right{display:flex;align-items:center;gap:7px;color:#B9CCD8}
+.sb-right svg{display:block}
+.sb-batt{display:flex;align-items:center;gap:3px;font-size:10px;font-weight:700}
+.gesture{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);width:118px;height:4px;border-radius:999px;background:rgba(232,242,246,.30);z-index:30}
+.content{position:absolute;top:28px;left:0;right:0;bottom:84px;padding:8px 16px 0;z-index:1}
+.content.col{display:flex;flex-direction:column;min-height:0}
+.content.device{gap:7px}
+
+/* header */
+.app-header{height:46px;display:flex;align-items:center;justify-content:space-between;flex:none}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand-logo{width:35px;height:35px;flex:none;filter:drop-shadow(0 0 8px rgba(46,230,214,.26))}
+.brand-name{font-family:var(--mono);font-weight:700;font-size:16.5px;letter-spacing:3px;line-height:1;color:var(--cyan);text-shadow:0 0 14px rgba(46,230,214,.35);white-space:nowrap}
+.brand-sub{margin-top:5px;font-size:9px;letter-spacing:1.6px;color:#566C7E;line-height:1;white-space:nowrap}
+.h-pills{display:flex;align-items:center;gap:5px;flex:none}
+.h-pill{height:23px;padding:0 8px;border-radius:999px;display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.4px;white-space:nowrap}
+.h-pill .dot{width:5px;height:5px;border-radius:50%;flex:none}
+.pill-root{background:#0C1A16;border:1px solid #1E4A3C;color:#7CF0C4}
+.pill-root .dot{background:#7CF0C4;box-shadow:0 0 6px rgba(124,240,196,.7)}
+.pill-shizuku{background:#0C151E;border:1px solid #1B2B3A;color:#5B7385}
+.pill-shizuku .dot{background:#5B7385}
+
+/* bottom nav */
+.bottom-nav{position:absolute;left:0;right:0;bottom:18px;height:62px;z-index:20;background:#070C12;border-top:1px solid #14212B;display:flex;align-items:stretch;padding:0 6px}
+.nav-item{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#566C7E;font-size:10px;letter-spacing:.6px;text-decoration:none}
+.nav-item .ico{width:46px;height:26px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.nav-item svg{width:21px;height:21px;display:block}
+.nav-item.active{color:var(--cyan)}
+.nav-item.active .ico{background:rgba(46,230,214,.14);box-shadow:0 0 18px rgba(46,230,214,.10)}
+.nav-item.active::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:18px;height:2px;border-radius:0 0 2px 2px;background:var(--cyan);box-shadow:0 0 8px rgba(46,230,214,.8)}
+.nav-item.active span.lbl{font-weight:700;text-shadow:0 0 10px rgba(46,230,214,.3)}
+
+.card{background:#0B1219;border:1px solid #17242F;border-radius:18px;box-shadow:0 10px 26px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.025);flex:none;overflow:hidden}
+.ck{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#C9D9E2;letter-spacing:.4px;white-space:nowrap;line-height:15px}
+.ck::before{content:"";width:3px;height:10px;border-radius:2px;background:#2EE6D6;box-shadow:0 0 7px rgba(46,230,214,.55);flex:none}
+.cr{font-family:var(--mono);font-size:8.8px;color:#566C7E;white-space:nowrap;letter-spacing:.05px;line-height:15px}
+.chead{display:flex;align-items:center;justify-content:space-between;height:15px}
+
+/* CPU card */
+.cpu-card{padding:10px 13px;display:flex;align-items:center;gap:11px}
+.donut-wrap{position:relative;width:102px;height:102px;flex:none}
+.donut-wrap::before{content:"";position:absolute;left:10px;top:10px;width:82px;height:82px;border-radius:50%;background:radial-gradient(closest-side,rgba(46,230,214,.12),rgba(46,230,214,0));pointer-events:none}
+.donut-wrap svg{position:relative;z-index:1;display:block}
+.donut-center{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut-val{font-family:var(--mono);font-size:22px;font-weight:700;line-height:1;color:#E8F2F6;letter-spacing:-.5px;text-shadow:0 0 16px rgba(46,230,214,.25)}
+.donut-val span{font-size:12px;font-weight:700;color:#2EE6D6;letter-spacing:0;margin-left:1px}
+.dl{margin-top:5px;font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:2.2px;color:#566C7E;line-height:1;padding-left:2px}
+.cpu-right{flex:1;min-width:0}
+.pol-top{display:flex;align-items:center;justify-content:space-between;height:17px}
+.pol-name{display:flex;align-items:center;gap:5px;font-size:10px;color:#8CA3B4;white-space:nowrap;line-height:1}
+.pol-name b{font-family:var(--mono);font-size:10.8px;font-weight:700;color:#E8F2F6;letter-spacing:-.1px}
+.pol-name .sep{color:#3E5263;font-family:var(--mono)}
+.gov{height:17px;padding:0 6px;border-radius:5px;background:rgba(46,230,214,.09);border:1px solid rgba(46,230,214,.28);color:#2EE6D6;font-family:var(--mono);font-size:8.6px;font-weight:700;display:inline-flex;align-items:center;letter-spacing:.3px;line-height:1;white-space:nowrap}
+.pol-freq{margin-top:3px;font-family:var(--mono);font-size:10px;line-height:12px;color:#8CA3B4;white-space:nowrap;letter-spacing:-.1px}
+.pol-freq b{font-weight:700;color:#E8F2F6}
+.pol-freq .sl{color:#3E5263;margin:0 4px}
+.pbars{margin-top:5px;display:flex;flex-direction:column;gap:3px}
+.pb{height:4px;border-radius:999px;background:#15222E;overflow:hidden}
+.pb i{display:block;height:100%;border-radius:999px}
+.pb .f{background:linear-gradient(90deg,#1AB9AC,#2EE6D6);box-shadow:0 0 7px rgba(46,230,214,.45)}
+.pb .u{background:linear-gradient(90deg,#84C31F,#A3E635);box-shadow:0 0 7px rgba(163,230,53,.35)}
+.pol-div{height:1px;background:rgba(255,255,255,.055);margin:7px 0}
+
+/* memory card */
+.mem-card{padding:10px 13px}
+.mem-top{display:flex;align-items:baseline;justify-content:space-between;height:22px}
+.mem-big{font-family:var(--mono);font-size:17.5px;font-weight:700;line-height:1;color:#8CA3B4;letter-spacing:-.3px;white-space:nowrap}
+.mem-big b{color:#E8F2F6}
+.mem-big .sl{color:#3E5263;margin:0 4px;font-weight:400}
+.mem-pct{font-family:var(--mono);font-size:9.8px;font-weight:700;color:#2EE6D6;letter-spacing:.1px;white-space:nowrap}
+.mem-pct span{color:#566C7E;font-weight:400;margin-right:3px}
+.stack{display:flex;gap:2px;height:8px;margin-top:7px;border-radius:999px;overflow:hidden;background:#15222E}
+.stack i{display:block;height:100%;flex:none}
+.stack .used{background:linear-gradient(90deg,#1BBFB2,#2EE6D6 80%,#7CF3E8);box-shadow:0 0 10px rgba(46,230,214,.35)}
+.stack .cache{background:#1D5F66}
+.stack .rest{flex:1;background:#15222E}
+.mem-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}
+.ms{height:38px;border-radius:10px;background:#0E1720;border:1px solid #14212B;padding:0 8px;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0}
+.ms-l{display:flex;align-items:center;gap:4px;font-size:9px;line-height:1;color:#566C7E;white-space:nowrap}
+.ms-l i{width:4.5px;height:4.5px;border-radius:50%;flex:none}
+.ms-l .d-cy{background:#2EE6D6}
+.ms-l .d-teal{background:#2A8D93}
+.ms-l .d-vi{background:#B58CFF}
+.ms-v{font-family:var(--mono);font-size:10.6px;font-weight:700;line-height:1;color:#D5E4EC;white-space:nowrap;letter-spacing:-.15px}
+
+/* battery card */
+.bat-card{padding:10px 13px}
+.chg{height:20px;padding:0 7px;border-radius:6px;background:rgba(163,230,53,.11);border:1px solid rgba(163,230,53,.36);color:#A3E635;font-size:9.2px;font-weight:700;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;letter-spacing:.2px;line-height:1}
+.chg svg{display:block;margin-top:-1px}
+.bat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.bs{height:39px;border-radius:10px;background:#0E1720;border:1px solid #14212B;padding:0 8px;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0}
+.bs-l{font-size:9px;line-height:1;color:#566C7E;white-space:nowrap}
+.bs-v{font-family:var(--mono);font-size:12px;font-weight:700;line-height:1;color:#E8F2F6;white-space:nowrap;letter-spacing:-.25px}
+.bs-v.li{color:#A3E635}
+.bs-v.cy{color:#2EE6D6}
+
+/* temperature card */
+.temp-card{padding:9px 13px}
+.trow{height:20px;display:grid;grid-template-columns:88px minmax(0,1fr) 50px;align-items:center;column-gap:8px}
+.tname{font-family:var(--mono);font-size:10px;color:#8CA3B4;white-space:nowrap;letter-spacing:-.05px;line-height:1}
+.tbar{height:4px;border-radius:999px;background:#15222E;overflow:hidden}
+.tbar i{display:block;height:100%;border-radius:999px}
+.tbar .am{background:linear-gradient(90deg,#E29512,#FFB224);box-shadow:0 0 7px rgba(255,178,36,.32)}
+.tbar .li{background:linear-gradient(90deg,#84C31F,#A3E635);box-shadow:0 0 7px rgba(163,230,53,.28)}
+.tval{font-family:var(--mono);font-size:10px;font-weight:700;color:#E8F2F6;text-align:right;white-space:nowrap;line-height:1;letter-spacing:-.1px}
+
+/* storage card */
+.sto-card{padding:9px 13px}
+.srow{margin-top:7px}
+.sline{display:flex;align-items:center;justify-content:space-between;height:13px;gap:8px}
+.sname{font-family:var(--mono);font-size:10px;color:#8CA3B4;white-space:nowrap;line-height:1;letter-spacing:-.05px}
+.sval{font-family:var(--mono);font-size:9.8px;color:#8CA3B4;white-space:nowrap;line-height:1;letter-spacing:-.1px;display:flex;align-items:center}
+.sval b{color:#E8F2F6;font-weight:700}
+.sval em{font-style:normal;color:#566C7E;font-size:8.8px;margin-left:4px}
+.same{display:inline-flex;align-items:center;justify-content:center;height:15px;padding:0 5px;border-radius:5px;background:#0C141C;border:1px solid #1B2A38;color:#8CA3B4;font-family:var(--cn);font-size:8.5px;font-weight:700;margin-right:5px;line-height:1}
+.sbar{height:4px;border-radius:999px;background:#15222E;overflow:hidden;margin-top:5px}
+.sbar i{display:block;height:100%;width:70%;border-radius:999px;background:linear-gradient(90deg,#1AB9AC,#2EE6D6 75%,#7CF3E8);box-shadow:0 0 7px rgba(46,230,214,.38)}
+
+/* device info card */
+.info-card{padding:9px 13px 8px}
+.drow{height:24px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.drow + .drow{border-top:1px solid rgba(255,255,255,.05)}
+.dk{font-size:10.6px;color:#8CA3B4;white-space:nowrap;line-height:1;flex:none}
+.dv{font-family:var(--mono);font-size:10px;color:#E8F2F6;white-space:nowrap;line-height:1;letter-spacing:-.1px;display:flex;align-items:center}
+.enf{color:#A3E635;font-weight:700;letter-spacing:-.05px}
+.perm-btn{height:19px;padding:0 7px;border-radius:6px;background:rgba(255,178,36,.08);border:1px solid rgba(255,178,36,.46);color:#FFB224;font-family:var(--mono);font-size:8.5px;font-weight:700;display:inline-flex;align-items:center;margin-left:7px;letter-spacing:-.05px;white-space:nowrap;line-height:1}
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="statusbar">
+    <span>09:41</span>
+    <div class="sb-right">
+      <svg width="14" height="11" viewBox="0 0 14 11" fill="currentColor"><rect x="0" y="7.5" width="2.4" height="3.5" rx=".7"/><rect x="3.8" y="5.5" width="2.4" height="5.5" rx=".7"/><rect x="7.6" y="3" width="2.4" height="8" rx=".7"/><rect x="11.4" y=".5" width="2.4" height="10.5" rx=".7"/></svg>
+      <svg width="14" height="11" viewBox="0 0 14 11" fill="none"><path d="M1.2 3.7a8.3 8.3 0 0 1 11.6 0M3.3 6.1a5.2 5.2 0 0 1 7.4 0M5.4 8.4a2.2 2.2 0 0 1 3.2 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="7" cy="10" r="1" fill="currentColor"/></svg>
+      <span class="sb-batt">
+        <svg width="21" height="11" viewBox="0 0 21 11" fill="none"><rect x=".6" y=".6" width="17.4" height="9.8" rx="2.6" stroke="currentColor" stroke-opacity=".55"/><rect x="2.3" y="2.3" width="11.2" height="6.4" rx="1.2" fill="#A3E635"/><rect x="19.2" y="3.4" width="1.7" height="4.2" rx=".85" fill="currentColor" opacity=".55"/></svg>
+        <span>67</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="content col device">
+    <header class="app-header">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="14.8" stroke="#2EE6D6" stroke-width="1.9" fill="rgba(46,230,214,0.055)"/>
+          <circle cx="20" cy="20" r="11.2" stroke="rgba(46,230,214,0.42)" stroke-width="1" stroke-dasharray="1.6 3.2"/>
+          <path d="M20 .9v2.7M20 36.4v2.7M.9 20h2.7M36.4 20h2.7" stroke="#2EE6D6" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M8.4 20.6h4.6l2.2-6.2 3.3 11.6 2.9-8.8 1.7 3.4h8.5" stroke="#E8F2F6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <div class="brand-name">SCALPEL</div>
+          <div class="brand-sub">手术刀 · 系统透视</div>
+        </div>
+      </div>
+      <div class="h-pills">
+        <span class="h-pill pill-root"><i class="dot"></i>ROOT</span>
+        <span class="h-pill pill-shizuku"><i class="dot"></i>SHIZUKU</span>
+      </div>
+    </header>
+
+    <!-- CPU -->
+    <div class="card cpu-card">
+      <div class="donut-wrap">
+        <svg width="102" height="102" viewBox="0 0 112 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="arcGrad" x1="14" y1="14" x2="98" y2="98" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#19BFB2"/>
+              <stop offset="1" stop-color="#7CF5EA"/>
+            </linearGradient>
+            <filter id="arcGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="2" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <circle cx="56" cy="56" r="52.4" stroke="rgba(46,230,214,0.24)" stroke-width="1.5" stroke-dasharray="1 7.4" stroke-linecap="round"/>
+          <circle cx="56" cy="56" r="43" stroke="#15222E" stroke-width="8.5"/>
+          <circle cx="56" cy="56" r="43" stroke="url(#arcGrad)" stroke-width="8.5" stroke-linecap="round" stroke-dasharray="91.86 270.18" transform="rotate(-90 56 56)" filter="url(#arcGlow)"/>
+          <circle cx="56" cy="56" r="33" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+        </svg>
+        <div class="donut-center">
+          <div class="donut-val">34<span>%</span></div>
+          <div class="dl">CPU</div>
+        </div>
+      </div>
+      <div class="cpu-right">
+        <div class="pol">
+          <div class="pol-top">
+            <span class="pol-name"><b>policy0</b><span class="sep">·</span>6 核</span>
+            <span class="gov">walt</span>
+          </div>
+          <div class="pol-freq"><b>1.78 GHz</b><span class="sl">/</span>2.40 GHz</div>
+          <div class="pbars">
+            <div class="pb"><i class="f" style="width:74%"></i></div>
+            <div class="pb"><i class="u" style="width:42%"></i></div>
+          </div>
+        </div>
+        <div class="pol-div"></div>
+        <div class="pol">
+          <div class="pol-top">
+            <span class="pol-name"><b>policy6</b><span class="sep">·</span>2 核</span>
+            <span class="gov">walt</span>
+          </div>
+          <div class="pol-freq"><b>1.02 GHz</b><span class="sl">/</span>2.40 GHz</div>
+          <div class="pbars">
+            <div class="pb"><i class="f" style="width:43%"></i></div>
+            <div class="pb"><i class="u" style="width:18%"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- memory -->
+    <div class="card mem-card">
+      <div class="mem-top">
+        <span class="ck">内存</span>
+        <span class="mem-big"><b>4.2 GB</b><span class="sl">/</span>11.4 GB</span>
+      </div>
+      <div class="stack">
+        <i class="used" style="width:36.5%"></i>
+        <i class="cache" style="width:21%"></i>
+        <i class="rest"></i>
+      </div>
+      <div class="mem-stats">
+        <div class="ms">
+          <span class="ms-l"><i class="d-cy"></i>可用</span>
+          <span class="ms-v">3.1 GB</span>
+        </div>
+        <div class="ms">
+          <span class="ms-l"><i class="d-teal"></i>缓存</span>
+          <span class="ms-v">2.4 GB</span>
+        </div>
+        <div class="ms">
+          <span class="ms-l"><i class="d-vi"></i>Swap/ZRAM</span>
+          <span class="ms-v">2.1 / 4.0 GB</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- battery -->
+    <div class="card bat-card">
+      <div class="chead">
+        <span class="ck">电池</span>
+        <span class="chg">
+          <svg width="8" height="11" viewBox="0 0 12 14" fill="currentColor"><path d="M7.3.5L1.2 8h4.1L4.6 13.5 10.8 6H6.6L7.3.5z"/></svg>
+          充电中
+        </span>
+      </div>
+      <div class="bat-grid">
+        <div class="bs">
+          <span class="bs-l">电量</span>
+          <span class="bs-v li">67%</span>
+        </div>
+        <div class="bs">
+          <span class="bs-l">温度</span>
+          <span class="bs-v">34.5°C</span>
+        </div>
+        <div class="bs">
+          <span class="bs-l">电压</span>
+          <span class="bs-v">4.36 V</span>
+        </div>
+        <div class="bs">
+          <span class="bs-l">电流</span>
+          <span class="bs-v cy">-7045 mA</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- temperature -->
+    <div class="card temp-card">
+      <div class="chead" style="margin-bottom:6px">
+        <span class="ck">温度</span>
+        <span class="cr">热控阈值 65°C</span>
+      </div>
+      <div class="trow">
+        <span class="tname">cpu-0-5-0</span>
+        <div class="tbar"><i class="am" style="width:66%"></i></div>
+        <span class="tval">46.3°C</span>
+      </div>
+      <div class="trow">
+        <span class="tname">cpuss-0-0</span>
+        <div class="tbar"><i class="am" style="width:65%"></i></div>
+        <span class="tval">45.7°C</span>
+      </div>
+      <div class="trow">
+        <span class="tname">aoss-0</span>
+        <div class="tbar"><i class="am" style="width:61.7%"></i></div>
+        <span class="tval">43.2°C</span>
+      </div>
+      <div class="trow">
+        <span class="tname">battery</span>
+        <div class="tbar"><i class="li" style="width:49.3%"></i></div>
+        <span class="tval">34.5°C</span>
+      </div>
+    </div>
+
+    <!-- storage -->
+    <div class="card sto-card">
+      <div class="chead">
+        <span class="ck">存储</span>
+        <span class="cr">UFS 4.0 · 479 GB</span>
+      </div>
+      <div class="srow">
+        <div class="sline">
+          <span class="sname">/data</span>
+          <span class="sval"><b>337</b> / 479 GB <em>70%</em></span>
+        </div>
+        <div class="sbar"><i></i></div>
+      </div>
+      <div class="srow">
+        <div class="sline">
+          <span class="sname">/storage/emulated</span>
+          <span class="sval"><span class="same">同</span><b>337</b> / 479 GB</span>
+        </div>
+        <div class="sbar"><i></i></div>
+      </div>
+    </div>
+
+    <!-- device info -->
+    <div class="card info-card">
+      <div class="chead" style="margin-bottom:3px">
+        <span class="ck">设备信息</span>
+        <span class="cr">ro.build.fingerprint</span>
+      </div>
+      <div class="drow">
+        <span class="dk">内核</span>
+        <span class="dv">6.6.127-android15-8-...</span>
+      </div>
+      <div class="drow">
+        <span class="dk">系统</span>
+        <span class="dv">Android 17 (SDK 37)</span>
+      </div>
+      <div class="drow">
+        <span class="dk">ABI</span>
+        <span class="dv">arm64-v8a</span>
+      </div>
+      <div class="drow">
+        <span class="dk">SELinux</span>
+        <span class="dv"><b class="enf">Enforcing</b><span class="perm-btn">切换 Permissive</span></span>
+      </div>
+      <div class="drow">
+        <span class="dk">Root 管理器</span>
+        <span class="dv">KernelSU · ksud 2026/11/24</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <a class="nav-item">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3.5"/><path d="M7.5 9h9M7.5 12.3h6.2M7.5 15.6h4.2"/></svg></span>
+      <span class="lbl">进程</span>
+    </a>
+    <a class="nav-item">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M3.6 12h16.8M12 3.4c2.4 2.3 3.7 5.3 3.7 8.6s-1.3 6.3-3.7 8.6c-2.4-2.3-3.7-5.3-3.7-8.6S9.6 5.7 12 3.4z"/></svg></span>
+      <span class="lbl">网络</span>
+    </a>
+    <a class="nav-item">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="3.6" width="7" height="7" rx="2"/><rect x="13.4" y="3.6" width="7" height="7" rx="2"/><rect x="3.6" y="13.4" width="7" height="7" rx="2"/><rect x="13.4" y="13.4" width="7" height="7" rx="2"/></svg></span>
+      <span class="lbl">应用</span>
+    </a>
+    <a class="nav-item active">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6.5" width="11" height="11" rx="2.4"/><rect x="9.8" y="9.8" width="4.4" height="4.4" rx="1"/><path d="M9 3.2v3.3M12 3.2v3.3M15 3.2v3.3M9 17.5v3.3M12 17.5v3.3M15 17.5v3.3M3.2 9h3.3M3.2 12h3.3M3.2 15h3.3M17.5 9h3.3M17.5 12h3.3M17.5 15h3.3"/></svg></span>
+      <span class="lbl">设备</span>
+    </a>
+    <a class="nav-item">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="3.5"/><path d="M7.2 9.4l3 2.6-3 2.6M12.6 14.8h4.2"/></svg></span>
+      <span class="lbl">终端</span>
+    </a>
+  </nav>
+  <div class="gesture"></div>
+</div>
+</body>
+</html>

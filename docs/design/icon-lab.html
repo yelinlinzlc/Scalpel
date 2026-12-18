@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Scalpel · 手术刀 — App Icon v3</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #101215; color: #d7dbe0; font: 13px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; padding: 36px 40px 44px; }
+  h1 { font-size: 20px; font-weight: 650; color: #f1f3f5; margin: 0 0 6px; letter-spacing: .2px; }
+  p.sub { color: #7d8591; margin: 0 0 30px; font-size: 12.5px; }
+  .stage { display: flex; gap: 34px; align-items: center; flex-wrap: wrap; margin-bottom: 34px; }
+  .hero { width: 232px; height: 232px; border-radius: 54px; overflow: hidden; box-shadow: 0 18px 46px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06); }
+  .hero svg { width: 100%; height: 100%; display: block; }
+  .col { display: flex; flex-direction: column; gap: 18px; }
+  .col h2 { font-size: 11px; font-weight: 600; letter-spacing: 1.4px; color: #6d7581; margin: 0 0 10px; }
+  .sizes { display: flex; align-items: flex-end; gap: 18px; }
+  .tile { overflow: hidden; box-shadow: 0 6px 16px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.05); background: #08090b; }
+  .tile.sq { border-radius: 23%; }
+  .tile.ci { border-radius: 50%; }
+  .tile svg { width: 100%; height: 100%; display: block; }
+  .caption { font-size: 10.5px; color: #6d7581; margin-top: 6px; text-align: center; }
+  .strip-wrap { display: flex; flex-direction: column; gap: 10px; }
+  .strip { display: flex; align-items: center; gap: 12px; width: 360px; padding: 0 18px; height: 64px; border-radius: 18px; background: linear-gradient(180deg, #0d0f12, #08090b); border: 1px solid #1d2127; }
+  .strip .mark { width: 30px; height: 30px; }
+  .strip .word { color: #b9c0c9; font: 700 12.5px/1 "Consolas", "SF Mono", monospace; letter-spacing: 3.6px; }
+  .strip .root { margin-left: auto; display: flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 99px; background: #191c21; color: #e6e9ed; font: 600 11.5px/1 "Consolas", monospace; letter-spacing: .4px; }
+  .strip .dot { width: 6px; height: 6px; border-radius: 50%; background: #8fd46a; }
+  .strip.light { background: linear-gradient(180deg, #f7f8f9, #eceef1); border-color: #dfe3e8; }
+  .strip.light .word { color: #1d2025; }
+  .notes { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  .note { background: #171a1f; border: 1px solid #23272e; border-radius: 14px; padding: 14px 16px; width: 300px; }
+  .note b { display: block; color: #e8ebee; font-weight: 600; margin-bottom: 4px; font-size: 12.5px; }
+  .note span { color: #7d8591; font-size: 11.5px; line-height: 1.6; display: block; }
+  .swatches { display: flex; gap: 8px; margin-top: 12px; }
+  .sw { width: 22px; height: 22px; border-radius: 7px; border: 1px solid rgba(255,255,255,.08); }
+</style>
+</head>
+<body>
+<h1>手术刀 · Scalpel — 图标 v3</h1>
+<p class="sub">与「精密仪表面板」一致：曜石石墨底 + 冷白手术刀 + 单一青釉刀锋。去掉旧版的准星环、心电波与红点，不发光、不描彩边。</p>
+
+<div class="stage">
+  <div class="hero" id="hero"></div>
+  <div class="col">
+    <div>
+      <h2>SIZES</h2>
+      <div class="sizes">
+        <div><div class="tile sq" style="width:96px;height:96px" id="s96"></div><div class="caption">96</div></div>
+        <div><div class="tile sq" style="width:64px;height:64px" id="s64"></div><div class="caption">64</div></div>
+        <div><div class="tile ci" style="width:64px;height:64px" id="s64c"></div><div class="caption">圆形</div></div>
+        <div><div class="tile sq" style="width:44px;height:44px" id="s44"></div><div class="caption">44</div></div>
+        <div><div class="tile sq" style="width:29px;height:29px" id="s29"></div><div class="caption">29</div></div>
+      </div>
+    </div>
+    <div class="strip-wrap">
+      <div class="strip"><span class="mark" id="m1"></span><span class="word">SCALPEL</span><span class="root"><span class="dot"></span>ROOT</span></div>
+      <div class="strip light"><span class="mark" id="m2"></span><span class="word">SCALPEL</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="notes">
+  <div class="note"><b>刀身</b><span>直背、弧形刀腹收至刀尖，平涂冷白 #ECEEF1；手柄镂槽用 evenOdd 真正挖空，底色自然透出。</span></div>
+  <div class="note"><b>点睛</b><span>仅刀锋一条 2 单位青釉 #5EEAD4 描边，与界面主色一致；无渐变、无发光、无额外图形。</span></div>
+  <div class="note"><b>底色</b><span>曜石径向微梯度：#16191F → #0A0B0F → #07080B，在壁纸上保持黑色圆角块，不用旧版青色圆盘。</span></div>
+  <div class="note"><b>Android 资源</b><span>ic_launcher_foreground.xml（-45° 旋转组）、ic_launcher_background.xml（aapt 径向梯度）、ic_launcher_monochrome.xml（主题图标剪影）；应用内 BrandMark 用同一路径绘制。</span></div>
+</div>
+
+<script>
+const ICON = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <defs>
+    <radialGradient id="bg" gradientUnits="userSpaceOnUse" cx="54" cy="42" r="84">
+      <stop offset="0" stop-color="#16191F"/>
+      <stop offset=".55" stop-color="#0A0B0F"/>
+      <stop offset="1" stop-color="#07080B"/>
+    </radialGradient>
+  </defs>
+  <rect width="108" height="108" fill="url(#bg)"/>
+  <g transform="rotate(-45 54 54)">
+    <path d="M47.2,51.6 C43.2,51.7 36.2,52.3 27.8,53.2 C34.6,59.4 42.6,62.4 47.8,60.6 L47.8,51.6 Z" fill="#ECEEF1"/>
+    <path d="M42.5,51.9 h11 v4.1 h-11 z" fill="#ECEEF1"/>
+    <path d="M49.5,50.6 L52,50.1 L52,57.9 L49.5,57.4 Z" fill="#ECEEF1"/>
+    <path fill-rule="evenodd" fill="#ECEEF1" d="M51,50.1 H76.2 A3.9,3.9 0 0 1 80.1,54 A3.9,3.9 0 0 1 76.2,57.9 H51 Z M61.15,53.35 H72.85 A0.65,0.65 0 0 1 73.5,54 A0.65,0.65 0 0 1 72.85,54.65 H61.15 A0.65,0.65 0 0 1 60.5,54 A0.65,0.65 0 0 1 61.15,53.35 Z"/>
+    <path d="M28.4,53.7 C35.1,58.9 42.6,61.3 47.7,60.2" fill="none" stroke="#5EEAD4" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>`;
+const MARK = (color, accent) => `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 86">
+  <g transform="translate(5 5) rotate(-45 54 54)">
+    <path d="M47.2,51.6 C43.2,51.7 36.2,52.3 27.8,53.2 C34.6,59.4 42.6,62.4 47.8,60.6 L47.8,51.6 Z" fill="${color}"/>
+    <path d="M42.5,51.9 h11 v4.1 h-11 z" fill="${color}"/>
+    <path d="M49.5,50.6 L52,50.1 L52,57.9 L49.5,57.4 Z" fill="${color}"/>
+    <path fill-rule="evenodd" fill="${color}" d="M51,50.1 H76.2 A3.9,3.9 0 0 1 80.1,54 A3.9,3.9 0 0 1 76.2,57.9 H51 Z M61.15,53.35 H72.85 A0.65,0.65 0 0 1 73.5,54 A0.65,0.65 0 0 1 72.85,54.65 H61.15 A0.65,0.65 0 0 1 60.5,54 A0.65,0.65 0 0 1 61.15,53.35 Z"/>
+    <path d="M28.4,53.7 C35.1,58.9 42.6,61.3 47.7,60.2" fill="none" stroke="${accent}" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>`;
+for (const id of ["hero","s96","s64","s64c","s44","s29"]) document.getElementById(id).innerHTML = ICON;
+document.getElementById("m1").innerHTML = MARK("#E9ECEF", "#5EEAD4");
+document.getElementById("m2").innerHTML = MARK("#1B1F24", "#14B8A6");
+</script>
+</body>
+</html>

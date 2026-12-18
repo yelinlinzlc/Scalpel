@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=412, initial-scale=1">
+<title>手术刀 · SCALPEL — 应用详情</title>
+<style>
+:root{
+  --bg:#05080C; --bg2:#070C12; --card:#0B1219; --line:#17242F; --inner:#0E1720;
+  --cyan:#2EE6D6; --lime:#A3E635; --amber:#FFB224; --red:#FF4D5E; --blue:#5B9DFF; --violet:#B58CFF;
+  --tx:#E8F2F6; --tx2:#8CA3B4; --tx3:#566C7E;
+  --cn:"Microsoft YaHei",system-ui,sans-serif;
+  --mono:Consolas,"Cascadia Mono","Microsoft YaHei",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:412px;height:915px;background:#030609;overflow:hidden}
+body{font-family:var(--cn);color:var(--tx);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.screen{position:relative;width:412px;height:915px;overflow:hidden;background:linear-gradient(180deg,#05080C 0%,#060A0F 48%,#070C12 100%)}
+.screen::before{content:"";position:absolute;left:-70px;top:-95px;width:370px;height:320px;background:radial-gradient(closest-side,rgba(46,230,214,.10),rgba(46,230,214,.035) 55%,rgba(46,230,214,0) 100%);pointer-events:none;z-index:0}
+.statusbar{position:absolute;top:0;left:0;right:0;height:28px;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 17px;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.3px;color:#DCE9EF}
+.sb-right{display:flex;align-items:center;gap:7px;color:#B9CCD8}
+.sb-right svg{display:block}
+.sb-batt{display:flex;align-items:center;gap:3px;font-size:10px;font-weight:700}
+.gesture{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);width:118px;height:4px;border-radius:999px;background:rgba(232,242,246,.30);z-index:30}
+.content{position:absolute;top:28px;left:0;right:0;bottom:18px;padding:8px 16px 0;z-index:1}
+.card{background:#0B1219;border:1px solid #17242F;border-radius:18px;box-shadow:0 10px 26px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.025)}
+
+/* top bar */
+.topbar{height:42px;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.icon-btn{width:36px;height:36px;border-radius:12px;background:#0B1219;border:1px solid #17242F;display:flex;align-items:center;justify-content:center;color:#C9DDE8;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+.icon-btn.more{color:#8CA3B4}
+.tb-center{font-size:13px;font-weight:700;color:#B7C9D5;letter-spacing:.8px}
+
+/* hero */
+.hero{margin-bottom:16px}
+.hero-top{display:flex;align-items:center;gap:13px}
+.hero-ico{width:56px;height:56px;border-radius:16px;background:linear-gradient(140deg,#2BCB72,#0C8A48);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#fff;flex:none;position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 20px rgba(0,0,0,.35),0 0 26px rgba(43,203,114,.16)}
+.hero-ico::after{content:"";position:absolute;inset:0;background:linear-gradient(155deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%)}
+.hero-ico span{position:relative;z-index:1}
+.hero-txt{min-width:0}
+.hero-name{font-size:22px;font-weight:700;line-height:1;letter-spacing:.3px;color:#E8F2F6;white-space:nowrap}
+.hero-sub{margin-top:7px;font-family:var(--mono);font-size:10.8px;line-height:1;color:#8CA3B4;letter-spacing:-.05px;white-space:nowrap}
+.hero-sub b{font-weight:700;color:#C9D9E2}
+.hero-badges{display:flex;align-items:center;gap:6px;margin-top:12px;height:25px}
+.hb{height:25px;padding:0 9px;border-radius:8px;font-size:10px;font-weight:700;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;letter-spacing:.2px;border:1px solid transparent}
+.hb .hbd{width:5px;height:5px;border-radius:50%;flex:none}
+.hb-neutral{background:#0C141C;border-color:#1B2A38;color:#8CA3B4}
+.hb-lime{background:rgba(163,230,53,.10);border-color:rgba(163,230,53,.32);color:#A3E635}
+.hb-lime .hbd{background:#A3E635;box-shadow:0 0 6px rgba(163,230,53,.7)}
+.hb-cyan{background:rgba(46,230,214,.10);border-color:rgba(46,230,214,.32);color:#2EE6D6}
+.hb b{font-family:var(--mono);font-weight:700}
+
+/* action tiles */
+.actions-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:15px}
+.tile{--tc:#8CA3B4;--tb:rgba(140,163,180,.10);--tbd:rgba(140,163,180,.24);height:72px;border-radius:14px;background:#0E1720;border:1px solid #17242F;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.025)}
+.tile::before{content:"";position:absolute;right:-14px;top:-18px;width:64px;height:52px;background:radial-gradient(closest-side,var(--tb),rgba(0,0,0,0));pointer-events:none;opacity:.9}
+.tile>*{position:relative;z-index:1}
+.tic{width:28px;height:28px;border-radius:9px;background:var(--tb);box-shadow:inset 0 0 0 1px var(--tbd);display:flex;align-items:center;justify-content:center;color:var(--tc)}
+.tic svg{width:15px;height:15px;display:block}
+.tl{font-size:10.6px;line-height:1;letter-spacing:.2px;color:#D5E4EC;white-space:nowrap;font-weight:700}
+.t-red{--tc:#FF6B78;--tb:rgba(255,77,94,.11);--tbd:rgba(255,77,94,.28)}
+.t-amber{--tc:#FFB224;--tb:rgba(255,178,36,.11);--tbd:rgba(255,178,36,.28)}
+.t-cyan{--tc:#2EE6D6;--tb:rgba(46,230,214,.10);--tbd:rgba(46,230,214,.26)}
+.t-blue{--tc:#7FB4FF;--tb:rgba(91,157,255,.11);--tbd:rgba(91,157,255,.28)}
+.t-red .tl,.t-amber .tl,.t-cyan .tl,.t-blue .tl{color:#E8F2F6}
+
+/* sections */
+.sec-head{height:20px;display:flex;align-items:center;justify-content:space-between;margin:0 2px 9px}
+.sec-title{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;letter-spacing:.3px;color:#E8F2F6;white-space:nowrap}
+.sec-title::before{content:"";width:3px;height:12px;border-radius:2px;background:#2EE6D6;box-shadow:0 0 8px rgba(46,230,214,.6)}
+.sec-title .cnt{font-family:var(--mono);font-size:11px;font-weight:700;color:#2EE6D6;letter-spacing:0}
+.sec-meta{font-family:var(--mono);font-size:9.4px;color:#566C7E;white-space:nowrap;letter-spacing:.05px;display:flex;align-items:center;gap:5px}
+.live-dot{width:5px;height:5px;border-radius:50%;background:#2EE6D6;box-shadow:0 0 6px rgba(46,230,214,.8);flex:none}
+
+/* live processes */
+.proc-card{padding:3px 12px;margin-bottom:14px}
+.prow{height:46px;display:grid;grid-template-columns:1fr 98px 62px 22px;align-items:center;column-gap:8px;padding:0 4px;border-top:1px solid rgba(255,255,255,.05)}
+.prow:first-child{border-top:none}
+.pname{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;font-weight:700;color:#E8F2F6;letter-spacing:-.05px;white-space:nowrap}
+.pname .pdot{width:5px;height:5px;border-radius:50%;background:#2EE6D6;box-shadow:0 0 6px rgba(46,230,214,.75);flex:none}
+.pid{font-family:var(--mono);font-size:10.6px;color:#8CA3B4;white-space:nowrap;letter-spacing:-.05px}
+.pid b{font-weight:700;color:#C9D9E2}
+.pmem{font-family:var(--mono);font-size:11.2px;font-weight:700;color:#E8F2F6;white-space:nowrap;text-align:right;letter-spacing:-.1px}
+.pmem.hot{color:#2EE6D6}
+.sbadge{width:22px;height:20px;border-radius:7px;background:rgba(46,230,214,.10);border:1px solid rgba(46,230,214,.32);color:#2EE6D6;font-family:var(--mono);font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;justify-self:end}
+
+/* permissions */
+.perm-card{padding:3px 12px}
+.perm-row{height:52px;display:grid;grid-template-columns:28px minmax(0,1fr) 38px;align-items:center;column-gap:10px;padding:0 2px;border-top:1px solid rgba(255,255,255,.05)}
+.perm-row:first-child{border-top:none}
+.pico{width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none}
+.pico svg{width:15px;height:15px;display:block}
+.p-cyan{--pc:#2EE6D6;background:rgba(46,230,214,.10);box-shadow:inset 0 0 0 1px rgba(46,230,214,.24);color:var(--pc)}
+.p-lime{--pc:#A3E635;background:rgba(163,230,53,.10);box-shadow:inset 0 0 0 1px rgba(163,230,53,.24);color:var(--pc)}
+.p-blue{--pc:#7FB4FF;background:rgba(91,157,255,.11);box-shadow:inset 0 0 0 1px rgba(91,157,255,.26);color:var(--pc)}
+.p-violet{--pc:#C3A3FF;background:rgba(181,140,255,.11);box-shadow:inset 0 0 0 1px rgba(181,140,255,.28);color:var(--pc)}
+.p-off{background:#0C141C;box-shadow:inset 0 0 0 1px #1B2A38;color:#566C7E}
+.pinfo{min-width:0;display:flex;flex-direction:column;gap:4px}
+.plabel{font-size:12.5px;font-weight:700;line-height:1;color:#E8F2F6;letter-spacing:.2px;white-space:nowrap}
+.perm-row.off .plabel{color:#B7C9D5;font-weight:400}
+.psuffix{font-family:var(--mono);font-size:9.4px;line-height:1;color:#566C7E;letter-spacing:.45px;white-space:nowrap}
+.tg{width:38px;height:22px;border-radius:999px;position:relative;flex:none;background:#13202B;border:1px solid #213342;box-shadow:inset 0 1px 3px rgba(0,0,0,.35);justify-self:end}
+.tg i{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#566C7E;box-shadow:0 1px 3px rgba(0,0,0,.5);display:block}
+.tg.on{background:linear-gradient(180deg,#34EADD 0%,#1FCDBF 100%);border-color:#6CF3E8;box-shadow:0 0 13px rgba(46,230,214,.30),inset 0 1px 0 rgba(255,255,255,.25)}
+.tg.on i{left:18px;background:#041A1D;box-shadow:0 1px 3px rgba(0,0,0,.45)}
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="statusbar">
+    <span>09:41</span>
+    <div class="sb-right">
+      <svg width="14" height="11" viewBox="0 0 14 11" fill="currentColor"><rect x="0" y="7.5" width="2.4" height="3.5" rx=".7"/><rect x="3.8" y="5.5" width="2.4" height="5.5" rx=".7"/><rect x="7.6" y="3" width="2.4" height="8" rx=".7"/><rect x="11.4" y=".5" width="2.4" height="10.5" rx=".7"/></svg>
+      <svg width="14" height="11" viewBox="0 0 14 11" fill="none"><path d="M1.2 3.7a8.3 8.3 0 0 1 11.6 0M3.3 6.1a5.2 5.2 0 0 1 7.4 0M5.4 8.4a2.2 2.2 0 0 1 3.2 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="7" cy="10" r="1" fill="currentColor"/></svg>
+      <span class="sb-batt">
+        <svg width="21" height="11" viewBox="0 0 21 11" fill="none"><rect x=".6" y=".6" width="17.4" height="9.8" rx="2.6" stroke="currentColor" stroke-opacity=".55"/><rect x="2.3" y="2.3" width="11.2" height="6.4" rx="1.2" fill="#A3E635"/><rect x="19.2" y="3.4" width="1.7" height="4.2" rx=".85" fill="currentColor" opacity=".55"/></svg>
+        <span>67</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="topbar">
+      <div class="icon-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>
+      </div>
+      <div class="tb-center">应用详情</div>
+      <div class="icon-btn more">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-top">
+        <div class="hero-ico"><span>微</span></div>
+        <div class="hero-txt">
+          <div class="hero-name">微信</div>
+          <div class="hero-sub">com.tencent.mm · <b>v8.0.50 (2800)</b></div>
+        </div>
+      </div>
+      <div class="hero-badges">
+        <span class="hb hb-neutral">用户应用</span>
+        <span class="hb hb-lime"><i class="hbd"></i>运行中 · 2 进程 · 412 MB</span>
+        <span class="hb hb-cyan"><b>18</b> 项权限已授予</span>
+      </div>
+    </div>
+
+    <div class="actions-grid">
+      <div class="tile t-red">
+        <div class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3.2v8.2"/><path d="M6.3 6.9a8.2 8.2 0 1 0 11.4 0"/></svg></div>
+        <div class="tl">强行停止</div>
+      </div>
+      <div class="tile t-blue">
+        <div class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.8v18.4M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8"/></svg></div>
+        <div class="tl">冻结</div>
+      </div>
+      <div class="tile">
+        <div class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M6.1 6.1l11.8 11.8"/></svg></div>
+        <div class="tl">禁用</div>
+      </div>
+      <div class="tile t-amber">
+        <div class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9.5 7V4.8h5V7M6.6 7l.9 12.2h9L17.4 7M10 10.8v5M14 10.8v5"/></svg></div>
+        <div class="tl">清除数据</div>
+      </div>
+      <div class="tile t-red">
+        <div class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9.5V7.8L12 3.5 4 7.8v8.4l8 4.3 3-1.6"/><path d="M4 7.8l8 4.3 8-4.3M12 12.1v5.6"/><path d="M16.2 16.2l4.6 4.6M20.8 16.2l-4.6 4.6"/></svg></div>
+        <div class="tl">卸载</div>
+      </div>
+      <div class="tile t-cyan">
+        <div class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11.2M7.8 10.5L12 14.7l4.2-4.2M4.5 16.8v2.2a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-2.2"/></svg></div>
+        <div class="tl">导出 APK</div>
+      </div>
+      <div class="tile">
+        <div class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.4M12 7.5v.3"/></svg></div>
+        <div class="tl">应用信息</div>
+      </div>
+      <div class="tile t-cyan">
+        <div class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l7 2.8v5.2c0 4.3-2.8 7.6-7 9.6-4.2-2-7-5.3-7-9.6V6l7-2.8z"/><path d="M8.8 11.8l2.2 2.2 4.2-4.4"/></svg></div>
+        <div class="tl">权限刷新</div>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <div class="sec-title">实时进程</div>
+      <div class="sec-meta"><i class="live-dot"></i>2 个进程 · 450 MB</div>
+    </div>
+    <div class="card proc-card">
+      <div class="prow">
+        <span class="pname"><i class="pdot"></i>:push</span>
+        <span class="pid">PID <b>10328</b></span>
+        <span class="pmem hot">412 MB</span>
+        <span class="sbadge">S</span>
+      </div>
+      <div class="prow">
+        <span class="pname"></span>
+        <span class="pid">PID <b>10400</b></span>
+        <span class="pmem">38 MB</span>
+        <span class="sbadge">S</span>
+      </div>
+    </div>
+
+    <div class="sec-head" style="margin-top:0">
+      <div class="sec-title">运行时权限 <span class="cnt">(18)</span></div>
+      <div class="sec-meta">实时生效 · 可撤销</div>
+    </div>
+    <div class="card perm-card">
+      <div class="perm-row">
+        <div class="pico p-cyan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.2h3l1.4-2.2h7.2L17 8.2h3v10H4v-10z"/><circle cx="12" cy="13" r="3.2"/></svg>
+        </div>
+        <div class="pinfo">
+          <div class="plabel">相机</div>
+          <div class="psuffix">CAMERA</div>
+        </div>
+        <div class="tg on"><i></i></div>
+      </div>
+
+      <div class="perm-row">
+        <div class="pico p-lime">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg>
+        </div>
+        <div class="pinfo">
+          <div class="plabel">录音</div>
+          <div class="psuffix">RECORD_AUDIO</div>
+        </div>
+        <div class="tg on"><i></i></div>
+      </div>
+
+      <div class="perm-row">
+        <div class="pico p-blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6.5-5.6 6.5-10.4a6.5 6.5 0 1 0-13 0C5.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.4" r="2.3"/></svg>
+        </div>
+        <div class="pinfo">
+          <div class="plabel">精确位置</div>
+          <div class="psuffix">ACCESS_FINE_LOCATION</div>
+        </div>
+        <div class="tg on"><i></i></div>
+      </div>
+
+      <div class="perm-row off">
+        <div class="pico p-off">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><circle cx="12" cy="10" r="2.4"/><path d="M8.2 16.6c.8-1.8 2.2-2.6 3.8-2.6s3 .8 3.8 2.6"/></svg>
+        </div>
+        <div class="pinfo">
+          <div class="plabel">通讯录</div>
+          <div class="psuffix">READ_CONTACTS</div>
+        </div>
+        <div class="tg"><i></i></div>
+      </div>
+
+      <div class="perm-row off">
+        <div class="pico p-off">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v11H9l-5 4v-15z"/><path d="M8 9.5h8M8 12.8h5"/></svg>
+        </div>
+        <div class="pinfo">
+          <div class="plabel">读取短信</div>
+          <div class="psuffix">READ_SMS</div>
+        </div>
+        <div class="tg"><i></i></div>
+      </div>
+
+      <div class="perm-row">
+        <div class="pico p-violet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.8 2H4.7l1.8-2z"/><path d="M10 20.2a2.2 2.2 0 0 0 4 0"/></svg>
+        </div>
+        <div class="pinfo">
+          <div class="plabel">发送通知</div>
+          <div class="psuffix">POST_NOTIFICATIONS</div>
+        </div>
+        <div class="tg on"><i></i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="gesture"></div>
+</div>
+</body>
+</html>

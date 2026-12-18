@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=412, initial-scale=1">
+<title>手术刀 · SCALPEL — 终端</title>
+<style>
+:root{
+  --bg:#05080C; --bg2:#070C12; --card:#0B1219; --line:#17242F; --inner:#0E1720;
+  --cyan:#2EE6D6; --lime:#A3E635; --amber:#FFB224; --red:#FF4D5E; --blue:#5B9DFF; --violet:#B58CFF;
+  --tx:#E8F2F6; --tx2:#8CA3B4; --tx3:#566C7E;
+  --cn:"Microsoft YaHei",system-ui,sans-serif;
+  --mono:Consolas,"Cascadia Mono","Microsoft YaHei",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:412px;height:915px;background:#030609;overflow:hidden}
+body{font-family:var(--cn);color:var(--tx);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.screen{position:relative;width:412px;height:915px;overflow:hidden;background:linear-gradient(180deg,#05080C 0%,#060A0F 48%,#070C12 100%)}
+.screen::before{content:"";position:absolute;left:-70px;top:-95px;width:370px;height:320px;background:radial-gradient(closest-side,rgba(46,230,214,.10),rgba(46,230,214,.035) 55%,rgba(46,230,214,0) 100%);pointer-events:none;z-index:0}
+.statusbar{position:absolute;top:0;left:0;right:0;height:28px;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 17px;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.3px;color:#DCE9EF}
+.sb-right{display:flex;align-items:center;gap:7px;color:#B9CCD8}
+.sb-right svg{display:block}
+.sb-batt{display:flex;align-items:center;gap:3px;font-size:10px;font-weight:700}
+.gesture{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);width:118px;height:4px;border-radius:999px;background:rgba(232,242,246,.30);z-index:30}
+.content{position:absolute;top:28px;left:0;right:0;bottom:84px;padding:8px 16px 0;z-index:1}
+.content.col{display:flex;flex-direction:column;min-height:0}
+
+/* header */
+.app-header{height:46px;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex:none}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand-logo{width:35px;height:35px;flex:none;filter:drop-shadow(0 0 8px rgba(46,230,214,.26))}
+.brand-name{font-family:var(--mono);font-weight:700;font-size:16.5px;letter-spacing:3px;line-height:1;color:var(--cyan);text-shadow:0 0 14px rgba(46,230,214,.35);white-space:nowrap}
+.brand-sub{margin-top:5px;font-size:9px;letter-spacing:1.6px;color:#566C7E;line-height:1;white-space:nowrap}
+.h-pills{display:flex;align-items:center;gap:5px;flex:none}
+.h-pill{height:23px;padding:0 8px;border-radius:999px;display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.4px;white-space:nowrap}
+.h-pill .dot{width:5px;height:5px;border-radius:50%;flex:none}
+.pill-root{background:#0C1A16;border:1px solid #1E4A3C;color:#7CF0C4}
+.pill-root .dot{background:#7CF0C4;box-shadow:0 0 6px rgba(124,240,196,.7)}
+.pill-shizuku{background:#0C151E;border:1px solid #1B2B3A;color:#5B7385}
+.pill-shizuku .dot{background:#5B7385}
+
+/* bottom nav */
+.bottom-nav{position:absolute;left:0;right:0;bottom:18px;height:62px;z-index:20;background:#070C12;border-top:1px solid #14212B;display:flex;align-items:stretch;padding:0 6px}
+.nav-item{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#566C7E;font-size:10px;letter-spacing:.6px;text-decoration:none}
+.nav-item .ico{width:46px;height:26px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.nav-item svg{width:21px;height:21px;display:block}
+.nav-item.active{color:var(--cyan)}
+.nav-item.active .ico{background:rgba(46,230,214,.14);box-shadow:0 0 18px rgba(46,230,214,.10)}
+.nav-item.active::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:18px;height:2px;border-radius:0 0 2px 2px;background:var(--cyan);box-shadow:0 0 8px rgba(46,230,214,.8)}
+.nav-item.active span.lbl{font-weight:700;text-shadow:0 0 10px rgba(46,230,214,.3)}
+
+/* terminal card */
+.term-card{flex:1;min-height:0;background:#030609;border:1px solid #14212B;border-radius:16px;display:flex;flex-direction:column;overflow:hidden;position:relative;box-shadow:0 14px 34px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.02)}
+.term-card::before{content:"";position:absolute;right:-70px;top:-90px;width:260px;height:200px;background:radial-gradient(closest-side,rgba(46,230,214,.055),rgba(46,230,214,0));pointer-events:none}
+.term-top{height:40px;flex:none;display:flex;align-items:center;gap:8px;padding:0 10px 0 13px;border-bottom:1px solid #101B24;background:#05090D;position:relative;z-index:1}
+.tdots{display:flex;align-items:center;gap:5px;margin-right:3px;flex:none}
+.tdots i{width:8px;height:8px;border-radius:50%;display:block}
+.tdots .r{background:#FF5F57;opacity:.85}
+.tdots .y{background:#FEBC2E;opacity:.85}
+.tdots .g{background:#28C840;opacity:.85}
+.t-title{font-family:var(--mono);font-size:10.5px;font-weight:700;color:#C9D9E2;letter-spacing:.1px;white-space:nowrap;line-height:1}
+.t-title span{color:#3E5263;font-weight:400;margin-left:2px}
+.t-root{height:18px;padding:0 6px;border-radius:5px;background:#0C1A16;border:1px solid #1E4A3C;color:#7CF0C4;font-family:var(--mono);font-size:8.3px;font-weight:700;display:inline-flex;align-items:center;letter-spacing:.5px;line-height:1;white-space:nowrap;flex:none}
+.t-clear{margin-left:auto;height:23px;padding:0 9px;border-radius:7px;background:#0B1219;border:1px solid #1B2A38;color:#8CA3B4;font-family:var(--cn);font-size:10px;display:inline-flex;align-items:center;white-space:nowrap;line-height:1;letter-spacing:.2px}
+
+.term-out{flex:1;min-height:0;padding:10px 12px 4px;overflow:hidden;position:relative;z-index:1}
+.banner{padding-bottom:8px;margin-bottom:9px;border-bottom:1px dashed #13212C;font-family:var(--mono);font-size:9.3px;line-height:14px;color:#566C7E;white-space:nowrap;letter-spacing:-.05px}
+.banner .b1{color:#566C7E}
+.banner .b1 b{color:#2EE6D6;font-weight:700;letter-spacing:.5px}
+.banner .b2{color:#44596A}
+.banner .b2 span{color:#7E97A9}
+.blk{margin-bottom:9px;position:relative}
+.blk:last-child{margin-bottom:0}
+.cmd-line{display:flex;align-items:baseline;height:17px;line-height:17px;font-family:var(--mono);font-size:11px;white-space:nowrap;letter-spacing:-.05px;color:#E8F2F6}
+.pr{color:#2EE6D6;font-weight:700;margin-right:6px;text-shadow:0 0 8px rgba(46,230,214,.35);flex:none}
+.ct{color:#E8F2F6}
+.ms{margin-left:auto;padding-left:10px;color:#3C5060;font-family:var(--mono);font-size:8.8px;letter-spacing:0;flex:none}
+.out{font-family:var(--mono);font-size:11px;line-height:17px;color:#B9CCD8;padding-left:13px;margin-top:1px;white-space:pre;letter-spacing:-.05px}
+.d{color:#6F8798}
+.g{color:#A3E635;font-weight:700}
+.c{color:#2EE6D6;font-weight:700}
+.v{color:#C3A3FF}
+.w{color:#FFB224;font-weight:700}
+.blk.err{background:rgba(255,77,94,.055);border:1px solid rgba(255,77,94,.19);border-left:2px solid #FF4D5E;border-radius:9px;padding:5px 9px 6px 8px}
+.blk.err .cmd-line{height:17px;line-height:17px}
+.blk.err .out{padding-left:13px;color:#FF6B78;display:flex;align-items:center;white-space:pre}
+.exit{height:17px;padding:0 6px;border-radius:5px;background:rgba(255,77,94,.16);border:1px solid rgba(255,77,94,.5);color:#FF8A94;font-family:var(--mono);font-size:8.6px;font-weight:700;display:inline-flex;align-items:center;margin-left:8px;letter-spacing:.15px;line-height:1;flex:none}
+
+.term-foot{flex:none;position:relative;z-index:1;border-top:1px solid #101B24;background:#04080C}
+.term-quick{padding:9px 10px 8px;display:flex;flex-wrap:wrap;gap:6px}
+.qchip{height:25px;padding:0 9px;border-radius:8px;background:#0A1118;border:1px solid #1B2A38;color:#8CA3B4;font-family:var(--mono);font-size:9.5px;display:inline-flex;align-items:center;white-space:nowrap;line-height:1;letter-spacing:-.05px}
+.qchip.hot{color:#2EE6D6;border-color:rgba(46,230,214,.35);background:rgba(46,230,214,.08)}
+.term-input-row{padding:0 10px 10px;display:flex;align-items:center;gap:8px}
+.term-input{flex:1;height:42px;border-radius:13px;background:#0B1219;border:1px solid #1B2A38;display:flex;align-items:center;padding:0 12px;gap:8px;box-shadow:0 0 0 3px rgba(46,230,214,.045),inset 0 1px 0 rgba(255,255,255,.025);min-width:0}
+.tip{font-family:var(--mono);font-size:12.5px;font-weight:700;color:#2EE6D6;line-height:1;text-shadow:0 0 8px rgba(46,230,214,.35);flex:none}
+.caret{width:7px;height:15px;border-radius:1.5px;background:#2EE6D6;box-shadow:0 0 9px rgba(46,230,214,.45);flex:none}
+.ph{font-family:var(--mono);font-size:10.6px;color:#3E5263;white-space:nowrap;letter-spacing:-.05px;overflow:hidden;text-overflow:ellipsis}
+.send-btn{width:42px;height:42px;border-radius:50%;flex:none;background:linear-gradient(180deg,#37ECE0 0%,#1FCDBF 100%);display:flex;align-items:center;justify-content:center;color:#03181B;box-shadow:0 6px 18px rgba(46,230,214,.28),inset 0 1px 0 rgba(255,255,255,.4),0 0 0 3px rgba(46,230,214,.08)}
+.send-btn svg{display:block}
+</style>
+</head>
+<body>
+<div class="screen">
+  <div class="statusbar">
+    <span>09:41</span>
+    <div class="sb-right">
+      <svg width="14" height="11" viewBox="0 0 14 11" fill="currentColor"><rect x="0" y="7.5" width="2.4" height="3.5" rx=".7"/><rect x="3.8" y="5.5" width="2.4" height="5.5" rx=".7"/><rect x="7.6" y="3" width="2.4" height="8" rx=".7"/><rect x="11.4" y=".5" width="2.4" height="10.5" rx=".7"/></svg>
+      <svg width="14" height="11" viewBox="0 0 14 11" fill="none"><path d="M1.2 3.7a8.3 8.3 0 0 1 11.6 0M3.3 6.1a5.2 5.2 0 0 1 7.4 0M5.4 8.4a2.2 2.2 0 0 1 3.2 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="7" cy="10" r="1" fill="currentColor"/></svg>
+      <span class="sb-batt">
+        <svg width="21" height="11" viewBox="0 0 21 11" fill="none"><rect x=".6" y=".6" width="17.4" height="9.8" rx="2.6" stroke="currentColor" stroke-opacity=".55"/><rect x="2.3" y="2.3" width="11.2" height="6.4" rx="1.2" fill="#A3E635"/><rect x="19.2" y="3.4" width="1.7" height="4.2" rx=".85" fill="currentColor" opacity=".55"/></svg>
+        <span>67</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="content col">
+    <header class="app-header">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="14.8" stroke="#2EE6D6" stroke-width="1.9" fill="rgba(46,230,214,0.055)"/>
+          <circle cx="20" cy="20" r="11.2" stroke="rgba(46,230,214,0.42)" stroke-width="1" stroke-dasharray="1.6 3.2"/>
+          <path d="M20 .9v2.7M20 36.4v2.7M.9 20h2.7M36.4 20h2.7" stroke="#2EE6D6" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M8.4 20.6h4.6l2.2-6.2 3.3 11.6 2.9-8.8 1.7 3.4h8.5" stroke="#E8F2F6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <div class="brand-name">SCALPEL</div>
+          <div class="brand-sub">手术刀 · 系统透视</div>
+        </div>
+      </div>
+      <div class="h-pills">
+        <span class="h-pill pill-root"><i class="dot"></i>ROOT</span>
+        <span class="h-pill pill-shizuku"><i class="dot"></i>SHIZUKU</span>
+      </div>
+    </header>
+
+    <div class="term-card">
+      <div class="term-top">
+        <div class="tdots"><i class="r"></i><i class="y"></i><i class="g"></i></div>
+        <div class="t-title">root@android<span>:~#</span></div>
+        <span class="t-root">ROOT</span>
+        <span class="t-clear">清空</span>
+      </div>
+
+      <div class="term-out">
+        <div class="banner">
+          <div class="b1"><b>SCALPEL SHELL</b> v2.6 · KernelSU su · aarch64</div>
+          <div class="b2">Android <span>17</span> · Linux <span>6.6.127-android15-8</span> · uptime <span>2d 20h 17m</span></div>
+        </div>
+
+        <div class="blk">
+          <div class="cmd-line"><span class="pr">❯</span><span class="ct">id</span><span class="ms">12 ms</span></div>
+          <div class="out"><span class="d">uid=</span><span class="g">0(root)</span> <span class="d">gid=</span><span class="g">0(root)</span> <span class="d">context=</span><span class="v">u:r:kaixin:s0</span></div>
+        </div>
+
+        <div class="blk">
+          <div class="cmd-line"><span class="pr">❯</span><span class="ct">getenforce</span><span class="ms">4 ms</span></div>
+          <div class="out"><span class="g">Enforcing</span></div>
+        </div>
+
+        <div class="blk">
+          <div class="cmd-line"><span class="pr">❯</span><span class="ct">ps -A | wc -l</span><span class="ms">38 ms</span></div>
+          <div class="out"><span class="c">984</span></div>
+        </div>
+
+        <div class="blk">
+          <div class="cmd-line"><span class="pr">❯</span><span class="ct">cat /proc/uptime</span><span class="ms">3 ms</span></div>
+          <div class="out"><span class="c">247027.49</span> <span class="d">1263025.41</span></div>
+        </div>
+
+        <div class="blk err">
+          <div class="cmd-line"><span class="pr">❯</span><span class="ct">pm disable-user com.xx</span><span class="ms">61 ms</span></div>
+          <div class="out"><span>Error: Unknown package: com.xx</span><span class="exit">exit 255</span></div>
+        </div>
+
+        <div class="blk">
+          <div class="cmd-line"><span class="pr">❯</span><span class="ct">uname -a</span><span class="ms">4 ms</span></div>
+          <div class="out">Linux localhost <span class="c">6.6.127-android15-8-g3f9a2c1b</span></div>
+          <div class="out"><span class="d">#1 SMP PREEMPT Thu Dec 17 23:41:07 CST 2026 aarch64</span></div>
+        </div>
+
+        <div class="blk">
+          <div class="cmd-line"><span class="pr">❯</span><span class="ct">df -h /data</span><span class="ms">9 ms</span></div>
+          <div class="out"><span class="d">Filesystem       Size  Used Avail Use% Mounted on</span></div>
+          <div class="out"><span class="d">/dev/block/dm-52</span> 479G  <span class="c">337G</span>  <span class="d">142G</span>  <span class="w">70%</span> <span class="v">/data</span></div>
+        </div>
+
+        <div class="blk">
+          <div class="cmd-line"><span class="pr">❯</span><span class="ct">ip -4 addr show wlan0 | grep inet</span><span class="ms">6 ms</span></div>
+          <div class="out"><span class="d">inet</span> <span class="c">192.168.1.23</span><span class="d">/24</span> brd <span class="d">192.168.1.255</span> scope global <span class="v">wlan0</span></div>
+        </div>
+
+        <div class="blk">
+          <div class="cmd-line"><span class="pr">❯</span><span class="ct">getprop ro.boot.verifiedbootstate</span><span class="ms">5 ms</span></div>
+          <div class="out"><span class="w">orange</span></div>
+        </div>
+
+        <div class="blk">
+          <div class="cmd-line"><span class="pr">❯</span><span class="ct">cat /proc/loadavg</span><span class="ms">3 ms</span></div>
+          <div class="out"><span class="g">2.14</span> <span class="d">1.87 1.62</span> <span class="d">5/984</span> <span class="c">10328</span></div>
+        </div>
+      </div>
+
+      <div class="term-foot">
+        <div class="term-quick">
+          <span class="qchip">id</span>
+          <span class="qchip">getenforce</span>
+          <span class="qchip">uptime</span>
+          <span class="qchip">df -h</span>
+          <span class="qchip">ip addr</span>
+          <span class="qchip">dumpsys battery</span>
+          <span class="qchip">logcat -d -t 30</span>
+        </div>
+        <div class="term-input-row">
+          <div class="term-input">
+            <span class="tip">❯</span>
+            <span class="caret"></span>
+            <span class="ph">输入 shell 命令…</span>
+          </div>
+          <div class="send-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5.5M6.2 11.3L12 5.5l5.8 5.8"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <a class="nav-item">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3.5"/><path d="M7.5 9h9M7.5 12.3h6.2M7.5 15.6h4.2"/></svg></span>
+      <span class="lbl">进程</span>
+    </a>
+    <a class="nav-item">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M3.6 12h16.8M12 3.4c2.4 2.3 3.7 5.3 3.7 8.6s-1.3 6.3-3.7 8.6c-2.4-2.3-3.7-5.3-3.7-8.6S9.6 5.7 12 3.4z"/></svg></span>
+      <span class="lbl">网络</span>
+    </a>
+    <a class="nav-item">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="3.6" width="7" height="7" rx="2"/><rect x="13.4" y="3.6" width="7" height="7" rx="2"/><rect x="3.6" y="13.4" width="7" height="7" rx="2"/><rect x="13.4" y="13.4" width="7" height="7" rx="2"/></svg></span>
+      <span class="lbl">应用</span>
+    </a>
+    <a class="nav-item">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6.5" width="11" height="11" rx="2.4"/><rect x="9.8" y="9.8" width="4.4" height="4.4" rx="1"/><path d="M9 3.2v3.3M12 3.2v3.3M15 3.2v3.3M9 17.5v3.3M12 17.5v3.3M15 17.5v3.3M3.2 9h3.3M3.2 12h3.3M3.2 15h3.3M17.5 9h3.3M17.5 12h3.3M17.5 15h3.3"/></svg></span>
+      <span class="lbl">设备</span>
+    </a>
+    <a class="nav-item active">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="3.5"/><path d="M7.2 9.4l3 2.6-3 2.6M12.6 14.8h4.2"/></svg></span>
+      <span class="lbl">终端</span>
+    </a>
+  </nav>
+  <div class="gesture"></div>
+</div>
+</body>
+</html>
